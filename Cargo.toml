@@ -1,0 +1,35 @@
+[package]
+name = "nvr-viewer"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.91"
+description = "Native RTSP camera grid and local recorder for Windows and Linux"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4.5", features = ["derive"] }
+ctrlc = "3.4"
+gstreamer = "0.23"
+gstreamer-app = "0.23"
+gstreamer-video = "0.23"
+url = "2.5"
+eframe = { version = "0.31.1", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+chrono = { version = "0.4", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+directories = "6"
+roxmltree = "0.20"
+if-addrs = "0.14"
+ureq = { version = "2.12", default-features = false, features = ["tls"] }
+base64 = "0.22"
+sha1 = "0.10"
+uuid = { version = "1", features = ["v4", "serde"] }
+png = "0.17"
+digest_auth = "0.3"
+gstreamer-rtsp = "0.23"
+
+[target.'cfg(windows)'.dependencies]
+keyring = { version = "3", features = ["windows-native"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { version = "3", features = ["sync-secret-service", "crypto-rust"] }

@@ -1,0 +1,6 @@
+/.local/
+/target/
+/recordings/
+/cameras.txt
+*.mp4
+*.dav
