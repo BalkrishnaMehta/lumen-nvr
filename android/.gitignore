@@ -1,0 +1,38 @@
+# Gradle
+.gradle/
+build/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Kotlin
+.kotlin/
+
+# Machine-specific (SDK path)
+local.properties
+
+# IDE
+.idea/
+*.iml
+.vscode/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Signing keys and secrets: never commit
+*.keystore
+*.jks
+keystore.properties
+signing.properties
+
+# Build outputs copied out of build/
+*.apk
+*.aab
+*.ap_
+*.dex
+output-metadata.json
+
+# Logs and OS files
+*.log
+*.hprof
+.DS_Store
+Thumbs.db

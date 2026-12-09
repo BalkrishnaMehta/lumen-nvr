@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 320x180 Android TV home-screen banner. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="180dp"
+    android:viewportWidth="320" android:viewportHeight="180">
+    <path android:fillColor="#0E1116" android:pathData="M0,0h320v180h-320z" />
+    <path android:fillColor="#16202A" android:pathData="M0,132h320v48h-320z" />
+    <!-- 2x2 camera grid mark -->
+    <path android:fillColor="#3FB68B" android:pathData="M36,48h30v22h-30z" />
+    <path android:fillColor="#2B7F62" android:pathData="M70,48h30v22h-30z" />
+    <path android:fillColor="#2B7F62" android:pathData="M36,74h30v22h-30z" />
+    <path android:fillColor="#3FB68B" android:pathData="M70,74h30v22h-30z" />
+    <!-- "LUMEN" lettering built from strokes -->
+    <path android:fillColor="#E8EDF2"
+        android:pathData="M120,52h7v34h18v7h-25z
+        M150,52h7v30a6,6 0,0 0,12 0v-30h7v30a13,13 0,0 1,-26 0z
+        M182,52h8l9,20l9,-20h8v41h-7v-27l-8,18h-4l-8,-18v27h-7z
+        M222,52h24v7h-17v10h15v7h-15v10h17v7h-24z
+        M252,52h7l16,26v-26h7v41h-7l-16,-26v26h-7z" />
+    <!-- "NVR" caption -->
+    <path android:fillColor="#3FB68B"
+        android:pathData="M120,148h4l9,14v-14h4v22h-4l-9,-14v14h-4z
+        M142,148h4l6,16l6,-16h4l-8,22h-4z
+        M166,148h9a6,6 0,0 1,1 12l6,10h-5l-5,-10h-2v10h-4z M170,152v5h5a2.5,2.5 0,0 0,0 -5z" />
+</vector>
