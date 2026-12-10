@@ -1,6 +1,20 @@
 package org.lumennvr.app.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
@@ -195,7 +209,55 @@ private fun Field(
     keyboard: KeyboardType = KeyboardType.Text,
     secret: Boolean = false,
 ) {
-    var revealed by rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+    if (!LocalIsTv.current) {
+        TextBox(label, value, onChange, keyboard, secret, Modifier.fillMaxWidth().padding(vertical = 4.dp))
+        return
+    }
+    // On TV a text field that takes D-pad focus opens the keyboard at once; the keyboard resizes
+    // the window, the screen scrolls to keep the field visible, and focus and keyboard fight,
+    // which shows as the form jumping up and down. So the D-pad only highlights the field,
+    // and OK (centre) starts editing, as TV apps do.
+    var editing by remember { mutableStateOf(false) }
+    var highlighted by remember { mutableStateOf(false) }
+    val box = remember { FocusRequester() }
+    val field = remember { FocusRequester() }
+    LaunchedEffect(editing) { if (editing) field.requestFocus() }
+    Box(
+        Modifier.fillMaxWidth().padding(vertical = 4.dp)
+            .focusRequester(box)
+            .onFocusChanged { highlighted = it.isFocused }
+            .onPreviewKeyEvent {
+                val ok = it.key == Key.DirectionCenter || it.key == Key.Enter || it.key == Key.NumPadEnter
+                if (ok && !editing && highlighted) {
+                    if (it.type == KeyEventType.KeyUp) editing = true
+                    true
+                } else false
+            }
+            .focusable()
+            .border(2.dp, if (highlighted) Accent else Color.Transparent, RoundedCornerShape(6.dp)),
+    ) {
+        TextBox(
+            label, value, onChange, keyboard, secret,
+            Modifier.fillMaxWidth()
+                .focusRequester(field)
+                .focusProperties { canFocus = editing }
+                .onFocusChanged { if (!it.isFocused && it.hasFocus.not() && editing) editing = false },
+            onDone = { editing = false; box.requestFocus() },
+        )
+    }
+}
+
+@Composable
+private fun TextBox(
+    label: String,
+    value: String,
+    onChange: (String) -> Unit,
+    keyboard: KeyboardType,
+    secret: Boolean,
+    modifier: Modifier,
+    onDone: (() -> Unit)? = null,
+) {
+    var revealed by rememberSaveable { mutableStateOf(false) }
     OutlinedTextField(
         value = value,
         onValueChange = onChange,
@@ -213,12 +275,16 @@ private fun Field(
                 }
             }
         } else null,
-        keyboardOptions = KeyboardOptions(keyboardType = if (secret) KeyboardType.Password else keyboard, imeAction = ImeAction.Next),
+        keyboardOptions = KeyboardOptions(
+            keyboardType = if (secret) KeyboardType.Password else keyboard,
+            imeAction = if (onDone != null) ImeAction.Done else ImeAction.Next,
+        ),
+        keyboardActions = if (onDone != null) KeyboardActions(onDone = { onDone() }) else KeyboardActions.Default,
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = Color.White, unfocusedBorderColor = Surface2,
             focusedLabelColor = Color.White, unfocusedLabelColor = Muted,
             focusedTextColor = Color.White, unfocusedTextColor = Color.White,
         ),
-        modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+        modifier = modifier,
     )
 }
